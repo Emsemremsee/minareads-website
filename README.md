@@ -1,2 +1,9 @@
-# minareads-website
-Website for sis
+# minareads website
+
+Link-in-bio page and media kit for @.minareads.
+
+- `index.html` – main page (links, media kit, video showcase)
+- `privacy.html`, `terms.html` – privacy policy and terms for the YouTube reposter tool
+- `videos/` – showcase clips and their poster images
+
+Deployed automatically by Netlify on every push to `main`.

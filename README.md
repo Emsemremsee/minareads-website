@@ -6,4 +6,4 @@ Link-in-bio page and media kit for @.minareads.
 - `privacy.html`, `terms.html` – privacy policy and terms for the YouTube reposter tool
 - `videos/` – showcase clips and their poster images
 
-Deployed automatically by Netlify on every push to `main`.
+Hosted with GitHub Pages; every push to `main` goes live automatically.

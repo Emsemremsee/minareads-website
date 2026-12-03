@@ -359,7 +359,7 @@ document.getElementById('copy-mail').addEventListener('click', async (e) => {
     const unseen = stories.some(s => !seen.includes(s.id));
     ring.classList.toggle('live', stories.length > 0 && unseen);
     ring.classList.toggle('seen', stories.length > 0 && !unseen);
-    note.textContent = stories.length ? 'tap to watch her story' : 'tap for stories';
+    note.textContent = stories.length ? 'tap to watch my story' : 'tap for stories';
   };
   const ago = (ts) => { const h = Math.floor((Date.now() - new Date(ts)) / 3600000); return h < 1 ? Math.max(1, Math.floor((Date.now() - new Date(ts)) / 60000)) + 'm' : h + 'h'; };
 

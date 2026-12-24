@@ -131,8 +131,8 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
 <section class="done" id="done" aria-live="polite">
   <div class="inner">
     <figure class="photo"><img src="us.jpg" alt=""></figure>
-    <h2>order placed! 🎉</h2>
-    <p>Your 5 books are on their way. Merry Christmas from your favourite brother 🤍</p>
+    <h2>Order Placed</h2>
+    <p>Dini 5 Büecher si unterwägs. Merry Christmas from your brother 🤍</p>
     <div class="picks" id="picks"></div>
     <div class="receipt" id="receipt"></div>
     <button class="back" id="back" type="button">← change my picks</button>
@@ -229,7 +229,7 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
       picks.appendChild(f);
     });
     const d = new Date();
-    document.getElementById('receipt').textContent = `Order #MINA-${d.getFullYear()} · 5 books · total: CHF 0.00 (paid by emre) · ${d.toLocaleDateString('de-CH')}`;
+    document.getElementById('receipt').textContent = `Order #MINA-Christmas-${d.getFullYear()} · total: CHF 0.00 (paid by emre) · ${d.toLocaleDateString('de-CH')}`;
     done.classList.add('show'); window.scrollTo(0, 0); burst();
     document.getElementById('back').focus({preventScroll:true});
   });
@@ -238,9 +238,9 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
   // confetti-ish burst of snow on checkout
   function burst() {
     const snow = document.getElementById('snow');
-    for (let n = 0; n < 40; n++) {
-      const i = document.createElement('i'); i.textContent = ['❄', '✦', '🤍', '🎄'][n % 4];
-      i.style.left = Math.random() * 100 + 'vw'; i.style.fontSize = 14 + Math.random() * 22 + 'px';
+    for (let n = 0; n < 12; n++) {
+      const i = document.createElement('i'); i.textContent = ['❄', '✦', '🤍'][n % 3];
+      i.style.left = Math.random() * 100 + 'vw'; i.style.fontSize = 12 + Math.random() * 10 + 'px';
       i.style.animationDuration = 3 + Math.random() * 4 + 's'; i.style.zIndex = 11; snow.style.zIndex = 11;
       snow.appendChild(i); setTimeout(() => i.remove(), 7000);
     }

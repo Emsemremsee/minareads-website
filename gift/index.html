@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>mina's christmas bookshop 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* A one-time Christmas shop in the style of mina's link page: blush paper, wine ink, Gloock + Figtree.
+   Phone first, but scales up for a TV (big covers, remote/arrow-key focus). */
+:root{
+  --blush:#f7e4e6; --paper:#fffafa; --wine:#5b1f33; --rose:#d9788f; --muted:#8a6170; --line:#ecd0d6;
+  --green:#3f6b4f;
+  --display:"Gloock", Georgia, serif;
+  --body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--blush);
+  background-image:radial-gradient(circle at 15% 0%, #fbd3dc 0, transparent 45%),radial-gradient(circle at 100% 30%, #f3dbe9 0, transparent 40%);
+  background-attachment:fixed;
+  color:var(--wine);font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh;
+}
+.wrap{max-width:1500px;margin:0 auto;padding:36px 18px 140px}
+
+/* snow */
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;color:#fff;opacity:.85;font-style:normal;animation:fall linear infinite;text-shadow:0 0 4px rgba(217,120,143,.35)}
+@keyframes fall{to{transform:translateY(110vh) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+header{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:26px}
+.ring{padding:4px;border-radius:50%;background:conic-gradient(from 200deg,#f6b6c8,#c7b8f5,#b7e3e6,#f9e3a7,#f6b6c8)}
+.ring img{display:block;width:104px;height:104px;border-radius:50%;border:4px solid var(--paper);object-fit:cover}
+.hat{position:absolute;top:-14px;margin-left:66px;font-size:40px;transform:rotate(18deg)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,6vw,72px);line-height:1;margin:6px 0 0;letter-spacing:-.5px}
+.lead{margin:0;max-width:40ch;font-size:clamp(16px,1.6vw,22px)}
+.lead b{color:var(--rose)}
+.from{margin:0;color:var(--muted);font-weight:600;font-size:clamp(14px,1.2vw,18px)}
+
+.filters{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 24px}
+.filters button{font:600 clamp(14px,1.1vw,18px)/1 var(--body);padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+@media (min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:24px}}
+@media (min-width:1600px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+.book.in{border-color:var(--rose);box-shadow:0 0 0 3px var(--rose)}
+.cover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#f6c9d4,#e7c6ef);box-shadow:0 10px 22px -14px rgba(91,31,51,.6)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:14px;text-align:center;font-family:var(--display);font-size:20px;line-height:1.1;color:var(--wine)}
+.cover .fallback small{font-family:var(--body);font-size:12px;margin-top:8px;color:var(--muted)}
+.cover .tick{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:var(--rose);color:#fff;display:none;place-items:center;font-weight:700;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.book.in .tick{display:grid}
+.meta{display:flex;flex-direction:column;gap:2px;flex:1}
+.meta strong{font-size:clamp(15px,1.05vw,18px);line-height:1.25}
+.meta span{font-size:clamp(13px,.9vw,15px);color:var(--muted)}
+.meta p{margin:4px 0 0;font-size:clamp(13px,.85vw,14px);line-height:1.35;color:var(--wine);opacity:.85}
+.buy{font:700 clamp(15px,1.05vw,18px)/1 var(--body);padding:12px 10px;border-radius:14px;border:2px solid var(--wine);background:var(--wine);color:#fff;cursor:pointer;transition:background .15s ease,color .15s ease,transform .1s ease}
+.buy:active{transform:scale(.97)}
+.book.in .buy{background:var(--paper);color:var(--wine)}
+.buy[aria-disabled="true"]{opacity:.35;cursor:not-allowed}
+.book:focus-within{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 30px -16px rgba(91,31,51,.55);border-color:var(--rose)}
+button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
+
+/* basket bar */
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(720px,calc(100% - 24px));background:var(--wine);color:#fff;border-radius:22px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 18px 40px -18px rgba(91,31,51,.8)}
+.bar .count{font-family:var(--display);font-size:clamp(22px,2vw,30px);line-height:1;white-space:nowrap}
+.bar .minis{display:flex;gap:6px;flex:1;min-width:0;overflow:hidden}
+.bar .minis span{width:30px;height:44px;border-radius:5px;border:2px dashed rgba(243,201,212,.6);flex:none;background-size:cover;background-position:center}
+.bar .minis span.f{border:0}
+.bar .go{font:700 clamp(15px,1.1vw,18px)/1 var(--body);padding:14px 18px;border-radius:14px;border:0;background:#f3c9d4;color:var(--wine);cursor:pointer;white-space:nowrap}
+.bar .go:disabled{opacity:.45;cursor:not-allowed}
+
+/* checkout */
+.done{position:fixed;inset:0;z-index:10;display:none;overflow:auto;background:var(--blush);background-image:radial-gradient(circle at 15% 0%, #fbd3dc 0, transparent 45%),radial-gradient(circle at 100% 30%, #f3dbe9 0, transparent 40%)}
+.done.show{display:block}
+.done .inner{max-width:1200px;margin:0 auto;padding:48px 18px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.done h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:0}
+.done p{margin:0;font-size:clamp(16px,1.6vw,22px);max-width:44ch}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,28px);margin:18px 0 8px}
+.picks figure{margin:0;width:clamp(120px,15vw,220px);display:flex;flex-direction:column;gap:8px;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.picks figure:nth-child(2){animation-delay:.1s}.picks figure:nth-child(3){animation-delay:.2s}.picks figure:nth-child(4){animation-delay:.3s}.picks figure:nth-child(5){animation-delay:.4s}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}}
+.picks figcaption{font-size:clamp(13px,1vw,16px);font-weight:600;line-height:1.25}
+.picks figcaption span{display:block;font-weight:500;color:var(--muted)}
+.receipt{background:var(--paper);border:1px dashed var(--rose);border-radius:16px;padding:14px 20px;font-size:clamp(14px,1.1vw,17px)}
+.done .back{font:600 clamp(14px,1.1vw,17px)/1 var(--body);padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);cursor:pointer}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);z-index:20;background:var(--paper);border:1px solid var(--rose);color:var(--wine);padding:10px 16px;border-radius:999px;font-weight:600;transition:transform .25s ease}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div style="position:relative">
+      <div class="ring"><img src="avatar.jpg" alt="mina"></div>
+      <span class="hat" aria-hidden="true">🎅</span>
+    </div>
+    <h1>merry christmas, mina</h1>
+    <p class="lead">Welcome to your own little bookshop. Pick <b>any 5 books</b>, they're all on me. 🎁</p>
+    <p class="from">love, emre 🤎</p>
+  </header>
+
+  <nav class="filters" aria-label="Filter books">
+    <button type="button" data-f="all" aria-pressed="true">All 50</button>
+    <button type="button" data-f="f" aria-pressed="false">Fantasy &amp; romantasy</button>
+    <button type="button" data-f="r" aria-pressed="false">Romance</button>
+    <button type="button" data-f="t" aria-pressed="false">Thrillers &amp; more</button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<div class="bar" role="region" aria-label="Your basket">
+  <span class="count" id="count">0 / 5</span>
+  <div class="minis" id="minis"></div>
+  <button class="go" id="go" type="button" disabled>Checkout 🎄</button>
+</div>
+
+<section class="done" id="done" aria-live="polite">
+  <div class="inner">
+    <div class="ring"><img src="avatar.jpg" alt=""></div>
+    <h2>order placed! 🎉</h2>
+    <p>Your 5 books are on their way. Merry Christmas from your favourite brother 🤍</p>
+    <div class="picks" id="picks"></div>
+    <div class="receipt" id="receipt"></div>
+    <button class="back" id="back" type="button">← change my picks</button>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="books.js"></script>
+<script>
+(() => {
+  const MAX = 5;
+  const books = window.BOOKS.map((b, n) => ({ ...b, id: n }));
+  const grid = document.getElementById('grid');
+  let picked = [];
+  try { picked = JSON.parse(localStorage.getItem('mina-xmas-picks') || '[]').filter(n => books[n]); } catch (e) {}
+
+  // ISBN-13 → ISBN-10 for the Amazon cover service
+  const isbn10 = i => { const b = i.slice(3, 12); let s = 0; for (let k = 0; k < 9; k++) s += (10 - k) * +b[k]; const c = (11 - s % 11) % 11; return b + (c === 10 ? 'X' : c); };
+  const coverUrls = b => [
+    `https://m.media-amazon.com/images/P/${isbn10(b.i)}.01.L.jpg`,
+    `https://covers.openlibrary.org/b/isbn/${b.i}-L.jpg?default=false`
+  ];
+  function setCover(img, b, fallback) {
+    const urls = coverUrls(b); let k = 0;
+    const next = () => { if (k < urls.length) img.src = urls[k++]; else { img.remove(); fallback.hidden = false; } };
+    img.onload = () => { if (img.naturalWidth < 20) next(); else b.src = img.src; };
+    img.onerror = next; next();
+  }
+
+  books.forEach(b => {
+    const el = document.createElement('article');
+    el.className = 'book'; el.dataset.g = b.g; el.dataset.id = b.id;
+    el.innerHTML = `
+      <div class="cover"><img alt="" loading="lazy"><div class="fallback" hidden>${b.t}<small>${b.a}</small></div><span class="tick">✓</span></div>
+      <div class="meta"><strong></strong><span></span><p></p></div>
+      <button class="buy" type="button">Buy</button>`;
+    el.querySelector('strong').textContent = b.t;
+    el.querySelector('.meta span').textContent = b.a;
+    el.querySelector('.meta p').textContent = b.b;
+    setCover(el.querySelector('img'), b, el.querySelector('.fallback'));
+    el.querySelector('.buy').addEventListener('click', () => toggle(b.id));
+    b.el = el; grid.appendChild(el);
+  });
+
+  function toast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  function toggle(id) {
+    const at = picked.indexOf(id);
+    if (at >= 0) picked.splice(at, 1);
+    else if (picked.length >= MAX) { toast('Basket full, remove one first'); return; }
+    else { picked.push(id); toast(picked.length === MAX ? 'Basket full! Time to check out 🎄' : `Added to basket (${picked.length}/5)`); }
+    render();
+  }
+  function render() {
+    const full = picked.length >= MAX;
+    books.forEach(b => {
+      const inB = picked.includes(b.id);
+      b.el.classList.toggle('in', inB);
+      const btn = b.el.querySelector('.buy');
+      btn.textContent = inB ? 'In basket ✓' : 'Buy';
+      btn.setAttribute('aria-disabled', String(!inB && full));
+      btn.setAttribute('aria-label', (inB ? 'Remove ' : 'Buy ') + b.t);
+    });
+    document.getElementById('count').textContent = `${picked.length} / 5`;
+    const minis = document.getElementById('minis'); minis.innerHTML = '';
+    for (let n = 0; n < MAX; n++) {
+      const s = document.createElement('span'); const b = books[picked[n]];
+      if (b) { s.className = 'f'; s.style.backgroundImage = `url("${b.src || coverUrls(b)[0]}")`; s.title = b.t; }
+      minis.appendChild(s);
+    }
+    const go = document.getElementById('go'); go.disabled = !full;
+    go.textContent = full ? 'Checkout 🎄' : `Pick ${MAX - picked.length} more`;
+    try { localStorage.setItem('mina-xmas-picks', JSON.stringify(picked)); } catch (e) {}
+  }
+
+  // filters
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === btn));
+    const f = btn.dataset.f;
+    books.forEach(b => { b.el.hidden = !(f === 'all' || b.g === f); });
+  }));
+
+  // checkout
+  const done = document.getElementById('done');
+  document.getElementById('go').addEventListener('click', () => {
+    const picks = document.getElementById('picks'); picks.innerHTML = '';
+    picked.forEach(id => {
+      const b = books[id]; const f = document.createElement('figure');
+      f.innerHTML = `<div class="cover"><img alt=""></div><figcaption></figcaption>`;
+      f.querySelector('img').src = b.src || coverUrls(b)[0];
+      f.querySelector('figcaption').innerHTML = `${b.t}<span>${b.a}</span>`;
+      picks.appendChild(f);
+    });
+    const d = new Date();
+    document.getElementById('receipt').textContent = `Order #MINA-${d.getFullYear()} · 5 books · total: CHF 0.00 (paid by emre) · ${d.toLocaleDateString('de-CH')}`;
+    done.classList.add('show'); window.scrollTo(0, 0); burst();
+    document.getElementById('back').focus();
+  });
+  document.getElementById('back').addEventListener('click', () => { done.classList.remove('show'); document.getElementById('go').focus(); });
+
+  // confetti-ish burst of snow on checkout
+  function burst() {
+    const snow = document.getElementById('snow');
+    for (let n = 0; n < 40; n++) {
+      const i = document.createElement('i'); i.textContent = ['❄', '✦', '🤍', '🎄'][n % 4];
+      i.style.left = Math.random() * 100 + 'vw'; i.style.fontSize = 14 + Math.random() * 22 + 'px';
+      i.style.animationDuration = 3 + Math.random() * 4 + 's'; i.style.zIndex = 11; snow.style.zIndex = 11;
+      snow.appendChild(i); setTimeout(() => i.remove(), 7000);
+    }
+    setTimeout(() => snow.style.zIndex = 0, 7000);
+  }
+
+  // gentle snowfall
+  const snow = document.getElementById('snow');
+  for (let n = 0; n < 26; n++) {
+    const i = document.createElement('i'); i.textContent = n % 3 ? '❄' : '✦';
+    i.style.left = Math.random() * 100 + 'vw'; i.style.fontSize = 8 + Math.random() * 12 + 'px';
+    i.style.animationDuration = 9 + Math.random() * 12 + 's'; i.style.animationDelay = -Math.random() * 20 + 's';
+    snow.appendChild(i);
+  }
+
+  // TV remotes: arrow keys move between visible Buy buttons in the grid
+  document.addEventListener('keydown', e => {
+    if (done.classList.contains('show')) return;
+    const keys = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: 'up', ArrowDown: 'down' };
+    if (!(e.key in keys)) return;
+    const btns = [...grid.querySelectorAll('.book:not([hidden]) .buy')];
+    const cur = btns.indexOf(document.activeElement);
+    if (cur < 0) { if (btns[0]) { btns[0].focus(); e.preventDefault(); } return; }
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    let to = cur;
+    if (keys[e.key] === 'up') to = cur - cols; else if (keys[e.key] === 'down') to = cur + cols; else to = cur + keys[e.key];
+    if (to >= btns.length && keys[e.key] === 'down') { document.getElementById('go').focus(); e.preventDefault(); return; }
+    if (btns[to]) { btns[to].focus(); btns[to].closest('.book').scrollIntoView({ block: 'center', behavior: 'smooth' }); e.preventDefault(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -31,7 +31,7 @@ window.BOOKS = [
   {t:"Mile High", a:"Liz Tomforde", i:"9781399728546", g:"r", b:"A flight attendant and the hockey player everyone loves to hate."},
   {t:"Part of Your World", a:"Abby Jimenez", i:"9781538704370", g:"r", b:"A big-city doctor falls for a small-town carpenter."},
   {t:"Hooked", a:"Emily McIntire", i:"9781728278346", g:"r", b:"A dark Peter Pan retelling where Hook is the love interest."},
-  {t:"The Summer I Turned Pretty", a:"Jenny Han", i:"9781416968290", g:"r", b:"Every summer at the beach house, and the brothers next door."},
+  {t:"The Summer I Turned Pretty", a:"Jenny Han", i:"9781416968290", gr:"https://www.goodreads.com/book/show/5821978", g:"r", b:"Every summer at the beach house, and the brothers next door."},
   {t:"The Kiss Quotient", a:"Helen Hoang", i:"9780451490803", g:"r", b:"She hires an escort to teach her how to date."},
   {t:"Normal People", a:"Sally Rooney", i:"9781984822178", g:"r", b:"Two people who keep finding their way back to each other."},
   {t:"Every Summer After", a:"Carley Fortune", i:"9780593438534", g:"r", b:"Six summers, one lake, and the boy she left behind."},

@@ -140,7 +140,7 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
 </section>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="books.js?v=6"></script>
+<script src="books.js?v=7"></script>
 <script>
 (() => {
   const MAX = 5;
@@ -171,7 +171,7 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
       <button class="buy" type="button">Pick</button>`;
     el.querySelector('strong').textContent = b.t;
     el.querySelector('.meta span').textContent = b.a;
-    const bk = el.querySelector('.meta .back'); bk.href = 'https://www.goodreads.com/search?q=' + b.i; bk.setAttribute('aria-label', 'Read the back cover of ' + b.t + ' (opens a new tab)');
+    const bk = el.querySelector('.meta .back'); bk.href = b.gr || 'https://www.goodreads.com/book/isbn/' + b.i; bk.setAttribute('aria-label', 'Read the back cover of ' + b.t + ' (opens a new tab)');
     setCover(el.querySelector('img'), b, el.querySelector('.fallback'));
     el.querySelector('.buy').addEventListener('click', () => toggle(b.id));
     b.el = el; grid.appendChild(el);

@@ -82,11 +82,11 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
 /* checkout */
 .done{position:fixed;inset:0;z-index:10;display:none;overflow:auto;background:var(--blush);background-image:radial-gradient(circle at 15% 0%, #fbd3dc 0, transparent 45%),radial-gradient(circle at 100% 30%, #f3dbe9 0, transparent 40%)}
 .done.show{display:block}
-.done .inner{max-width:1200px;margin:0 auto;padding:48px 18px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.done .inner{max-width:1400px;margin:0 auto;padding:48px 18px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .done h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,80px);line-height:1;margin:0}
 .done p{margin:0;font-size:clamp(16px,1.6vw,22px);max-width:44ch}
 .picks{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,28px);margin:18px 0 8px}
-.picks figure{margin:0;width:clamp(120px,15vw,220px);display:flex;flex-direction:column;gap:8px;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+.picks figure{margin:0;width:clamp(110px,14vw,220px);display:flex;flex-direction:column;gap:8px;animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
 .picks figure:nth-child(2){animation-delay:.1s}.picks figure:nth-child(3){animation-delay:.2s}.picks figure:nth-child(4){animation-delay:.3s}.picks figure:nth-child(5){animation-delay:.4s}
 @keyframes pop{from{opacity:0;transform:translateY(20px) scale(.9)}}
 .picks figcaption{font-size:clamp(13px,1vw,16px);font-weight:600;line-height:1.25}
@@ -139,7 +139,7 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
 </section>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="books.js?v=3"></script>
+<script src="books.js?v=4"></script>
 <script>
 (() => {
   const MAX = 5;
@@ -230,7 +230,7 @@ button:focus-visible{outline:4px solid var(--rose);outline-offset:3px}
     const d = new Date();
     document.getElementById('receipt').textContent = `Order #MINA-${d.getFullYear()} · 5 books · total: CHF 0.00 (paid by emre) · ${d.toLocaleDateString('de-CH')}`;
     done.classList.add('show'); window.scrollTo(0, 0); burst();
-    document.getElementById('back').focus();
+    document.getElementById('back').focus({preventScroll:true});
   });
   document.getElementById('back').addEventListener('click', () => { done.classList.remove('show'); document.getElementById('go').focus(); });
 
